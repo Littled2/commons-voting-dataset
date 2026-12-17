@@ -1,18 +1,22 @@
 # UK House of Commons Voting Records
 
-A dataset of House of Commons division (voting) records for the current Parliament, collected from the official UK Parliament Commons Votes API and stored in a relational SQLite database for social network analysis.
+A collector for House of Commons division (voting) records over any date range, using the official UK Parliament Commons Votes API, stored in a relational SQLite database for social network analysis.
 
-## Dataset at a glance
+## At a glance
 
 | | |
 |---|---|
 | Source | [Commons Votes API](https://commonsvotes-api.parliament.uk) |
-| Coverage | 2024 Parliament, collected from the date it first met (17 July 2024) |
-| Divisions | 631 |
-| First division | 2024-07-22 |
-| Most recent division | 2026-11-04 |
-| Format | SQLite (`hansard.db`) |
+| Coverage | Any date range the API holds, set by `START_DATE` and `END_DATE` |
+| Format | SQLite (`hansard.db` by default) |
 | Licence | Open Parliament Licence v3.0 (see [Licence and attribution](#licence-and-attribution)) |
+
+The default settings collect the 2024 Parliament, from the date it first met (17 July 2024) to the most recent division. To see what a given database covers, run the last cell of the notebook or:
+
+```sql
+SELECT COUNT(*) AS divisions, MIN(Date) AS first, MAX(Date) AS last
+FROM Divisions;
+```
 
 ## Repository contents
 
@@ -20,7 +24,7 @@ A dataset of House of Commons division (voting) records for the current Parliame
 |---|---|
 | `voting_data.ipynb` | Collects divisions from the API and loads them into the database |
 | `hansard_schema.sql` | Database schema, applied automatically when the database is opened |
-| `hansard.db` | The collected dataset (generated) |
+| `hansard.db` | The collected dataset (generated, not committed) |
 
 ## Schema
 
@@ -59,14 +63,24 @@ jupyter notebook voting_data.ipynb
 Run the cells in order. The collector:
 
 1. Opens (or creates) `hansard.db` and applies `hansard_schema.sql`.
-2. Pages through `/divisions.json/search` from `PARLIAMENT_START_DATE`, 25 divisions at a time.
+2. Pages through `/divisions.json/search` between `START_DATE` and `END_DATE`, 25 divisions at a time.
 3. Fetches the full record for each division from `/division/{id}.json`.
 4. Stores each division with its votes, members, parties and tellers in a single transaction.
-5. Prints a summary of how many divisions were collected and the date range.
+5. Prints how many new divisions were stored, and a summary of everything in the database.
 
 Collection is **incremental**: divisions already in the database are skipped, so re-running the notebook only fetches new divisions. Because each division is written in its own transaction, an interrupted run leaves the database consistent and can be resumed.
 
-To collect a different period, change `PARLIAMENT_START_DATE`.
+### Choosing what to collect
+
+Set these in the notebook's settings cell:
+
+| Setting | Meaning | Default |
+|---|---|---|
+| `START_DATE` | First date to collect (inclusive, `YYYY-MM-DD`) | `"2024-07-17"` |
+| `END_DATE` | Last date to collect (inclusive), or `None` for up to the most recent division | `None` |
+| `DB_PATH` | Database file to write to | `"hansard.db"` |
+
+For example, to collect a single Parliament, set `START_DATE` to the day it first met and `END_DATE` to the day it was dissolved. Runs over different ranges can share one database, since divisions already stored are skipped; use a separate `DB_PATH` per range if you want each dataset kept apart. Filter on `Divisions.Date` in your queries to analyse one period.
 
 ## Example queries
 
