@@ -9,4 +9,3 @@ exports/
 .ipynb_checkpoints/
 __pycache__/
 motion_type_review.csv
-motion_type_corrections.csv
