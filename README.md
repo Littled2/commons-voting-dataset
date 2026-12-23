@@ -1,6 +1,6 @@
 # Commons Voting Dataset
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25581401.svg)](https://doi.org/10.5281/zenodo.25581401)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25581401.svg)](https://doi.org/10.5281/zenodo.25581400)
 
 How every MP voted in House of Commons divisions since March 2016, in one SQLite database. Each vote is linked to the MP's party, constituency and majority at the time, and each division to the kind of motion it decided. The notebook that built it is included, so you can update the data or collect a different period.
 
@@ -289,7 +289,7 @@ The last section exports each table as CSV, for R or Stata, and `VotesFull` as P
 
 ## Citing this dataset
 
-> Blewitt, E. (2026). *Commons Voting Dataset* (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25581401
+> Blewitt, E. (2026). *Commons Voting Dataset* (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25581400
 
 If you use a later release, cite its version and DOI instead. Please also include the date of the last division in your copy, because the data may be updated.
 
