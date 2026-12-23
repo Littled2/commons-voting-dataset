@@ -1,14 +1,39 @@
 # Commons Voting Dataset
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25581401.svg)](https://doi.org/10.5281/zenodo.25581401)
+
 How every MP voted in House of Commons divisions since March 2016, in one SQLite database. Each vote is linked to the MP's party, constituency and majority at the time, and each division to the kind of motion it decided. The notebook that built it is included, so you can update the data or collect a different period.
 
 It is structured for studying party cohesion, rebellion and co-voting networks. It includes the text of motions where available, but not debates.
 
 ## Release figures
 
-<!-- TODO: paste the output of section 6 of voting_data.ipynb here. -->
+| | |
+|---|---|
+| Period | 2016-03-09 to 2026-12-16 |
+| Divisions | 2,475, of which 185 deferred |
+| MPs | 1,269 |
+| Vote records | 1,597,922 (600,523 Aye, 571,993 No, 425,406 no vote recorded) |
+| Votes linked to a constituency and majority | 99.99% |
+| MPs recorded under more than one party label | 131 |
+| Divisions where official totals differ from the names listed | 1,558 (largest gap 32) |
+| Divisions linked to their motion text | 2,123 |
+| Basis for motion type | 1,860 title and text agree, 333 title only, 240 text only, 9 checked by hand, 33 unclear |
 
-The data starts on 9 March 2016, the earliest division in Parliament's API, so the 2015–16 session is incomplete.
+| Parliament | Session | Divisions | First | Last |
+|---|---|---|---|---|
+| 56 | 2015-16 | 57 | 2016-03-09 | 2016-05-11 |
+| 56 | 2016-17 | 198 | 2016-05-25 | 2017-04-19 |
+| 57 | 2017-19 | 446 | 2017-06-28 | 2019-09-26 |
+| 57 | 2019 | 17 | 2019-10-15 | 2019-10-31 |
+| 58 | 2019-21 | 283 | 2019-12-20 | 2021-04-28 |
+| 58 | 2021-22 | 270 | 2021-05-18 | 2022-04-27 |
+| 58 | 2022-23 | 355 | 2022-05-17 | 2023-10-25 |
+| 58 | 2023-24 | 160 | 2023-11-14 | 2024-05-24 |
+| 59 | 2024-26 | 515 | 2024-07-22 | 2026-04-28 |
+| 59 | 2026-27 | 174 | 2026-05-19 | 2026-12-16 |
+
+The data starts on 9 March 2016, the earliest division in Parliament's API, so the 2015–16 session is incomplete. Division numbers 212 and 213 of that session are also missing.
 
 ## Quick start
 
@@ -93,7 +118,7 @@ To correct a type, add it to `motion_type_corrections.csv` and open a pull reque
 - **"Independent" is not a party.** Exclude it from measures of cohesion or rebellion. `Speaker` and `Deputy Speaker` also appear as parties.
 - **No vote recorded does not mean abstained.** The MP may have been absent, paired or choosing not to vote. Sinn Féin MPs and the Speaker are included but have no Aye or No votes.
 - **Tellers are not in `Votes`.** They count the votes instead of casting one, so add them from `Tellers` if you treat telling as taking a side.
-- **Official totals can differ from the names listed.** `AyeCount` and `NoCount` are the official result. They often differ by one or two from the number of matching rows in `Votes`, and occasionally by more. The release figures show how many divisions are affected. Parliament [gives two usual reasons](https://www.parliament.uk/about/how/business/divisions/): tellers miscounting, or MPs' names not being recorded.
+- **Official totals can differ from the names listed.** `AyeCount` and `NoCount` are the official result. They often differ by one or two from the number of matching rows in `Votes`, and occasionally by more. The release figures show how many divisions are affected. Counting the names changes the outcome of only one: division 1814, on 13 May 2024, was 170 to 169 officially but 169 to 169 by name. Parliament [gives two usual reasons](https://www.parliament.uk/about/how/business/divisions/): tellers miscounting, or MPs' names not being recorded.
 - **Division numbers repeat.** `Number` restarts each parliamentary session, so use `DivisionId` as the key.
 - **Deferred divisions have no time or tellers.** Rows with `IsDeferred = 1` are timed at midnight.
 
@@ -264,9 +289,9 @@ The last section exports each table as CSV, for R or Stata, and `VotesFull` as P
 
 ## Citing this dataset
 
-> Blewitt, E. (2026). *Commons Voting Dataset* [Data set]. GitHub. https://github.com/Littled2/commons-voting-dataset
+> Blewitt, E. (2026). *Commons Voting Dataset* (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25581401
 
-Please include the date of the last division in your copy, because the data may be updated.
+If you use a later release, cite its version and DOI instead. Please also include the date of the last division in your copy, because the data may be updated.
 
 ## Licence and attribution
 
