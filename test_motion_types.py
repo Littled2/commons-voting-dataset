@@ -33,6 +33,20 @@ class ClassifyTests(unittest.TestCase):
     def test_programme_in_a_name_is_not_a_programme_motion(self):
         self.check("Unclear", "unclear", "Restoration and Renewal of the Palace of Westminster Programme (Motion)")
 
+    def test_named_amendments(self):
+        self.check("Reasoned amendment", "title", "Parliamentary Constituencies Bill: Second Reading: Keir Starmer's Amdt")
+        self.check("Amendment", "title", "Overseas Electors Bill: amendment to Money Resolution")
+        self.check("Amendment", "title", "Agriculture Bill: Report Stage: Amendment  39 (Deidre Brock)")
+        self.check("Main motion", "title", "Main motion, as amended by amendment (a), on UK's withdrawal from the European Union")
+
+    def test_lords_amendments_can_be_abbreviated(self):
+        self.check("Response to Lords", "title", "Immigration Bill Lords Amdt 87: Motion to disagree")
+
+    def test_closure_needs_the_title_to_agree(self):
+        text = "claimed to move the closure (Standing Order No. 36). Question put forthwith, That the Question be now put."
+        self.check("Unclear", "unclear", "Opposition Day: Repeal of the Public Order Act 2023", text)
+        self.check("Closure", "both", "Copyright Bill: Second Reading: Closure", text)
+
     def test_disagreement_is_flagged(self):
         self.check("New clause or schedule", "conflict", "Employment Rights Bill Report Stage: New Schedule 2",
                    "Amendments made: 246, page 155, line 2, at end insert")
@@ -47,6 +61,12 @@ class MatchTests(unittest.TestCase):
         result = match_motions(
             [division(1, "2025-03-17T20:22:00", "Schools Bill Report Stage: New Clause 36")],
             [motion("2025-03-17c.115.2", "Schools Bill: New Clause 18", "That the clause be read a Second time.")])
+        self.assertEqual(result, {})
+
+    def test_a_different_kind_of_vote_is_not_linked(self):
+        result = match_motions(
+            [division(1, "2019-01-08T20:08:00", "Finance (No.3) Bill report stage: New Clause 18")],
+            [motion("2019-01-08b.282.0", "Finance (No. 3) Bill", "Amendment 7, page 67, line 19, at end insert")])
         self.assertEqual(result, {})
 
     def test_deferred_division_published_later(self):

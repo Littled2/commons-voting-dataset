@@ -8,31 +8,6 @@ It is structured for studying party cohesion, rebellion and co-voting networks. 
 
 <!-- TODO: paste the output of section 6 of voting_data.ipynb here. -->
 
-| | |
-|---|---|
-| Period | 2016-03-09 to 2026-12-16 |
-| Divisions | 2,475, of which 185 deferred |
-| MPs | 1,269 |
-| Vote records | 1,597,922 (600,523 Aye, 571,993 No, 425,406 no vote recorded) |
-| Votes linked to a constituency and majority | 99.99% |
-| MPs recorded under more than one party label | 131 |
-| Divisions where official totals differ from the names listed | 1,558 (largest gap 32) |
-| Divisions linked to their motion text | 2,158 |
-| Basis for motion type | 1,778 title and text agree, 297 title only, 283 text only, 60 in conflict, 57 unclear |
-
-| Parliament | Session | Divisions | First | Last |
-|---|---|---|---|---|
-| 56 | 2015-16 | 57 | 2016-03-09 | 2016-05-11 |
-| 56 | 2016-17 | 198 | 2016-05-25 | 2017-04-19 |
-| 57 | 2017-19 | 446 | 2017-06-28 | 2019-09-26 |
-| 57 | 2019 | 17 | 2019-10-15 | 2019-10-31 |
-| 58 | 2019-21 | 283 | 2019-12-20 | 2021-04-28 |
-| 58 | 2021-22 | 270 | 2021-05-18 | 2022-04-27 |
-| 58 | 2022-23 | 355 | 2022-05-17 | 2023-10-25 |
-| 58 | 2023-24 | 160 | 2023-11-14 | 2024-05-24 |
-| 59 | 2024-26 | 515 | 2024-07-22 | 2026-04-28 |
-| 59 | 2026-27 | 174 | 2026-05-19 | 2026-12-16 |
-
 The data starts on 9 March 2016, the earliest division in Parliament's API, so the 2015–16 session is incomplete.
 
 ## Quick start
@@ -75,8 +50,8 @@ Parliament's API doesn't say what kind of vote a division was. The notebook work
 
 | `TypeSource` | Meaning |
 |---|---|
-| `checked` | Checked by hand against Hansard |
-| `both` | Title and motion text agree |
+| `checked` | Looked up in Hansard. The basis for each is in `motion_type_corrections.csv` |
+| `both` | Title and motion text agree, or the title is a more specific version of the text |
 | `title` | Title only: there was no linked text, or its wording was inconclusive |
 | `text` | Motion text only: the title doesn't say, as with most Opposition days |
 | `conflict` | They disagree. The title's answer is used until someone checks it |
@@ -104,7 +79,7 @@ Parliament's API doesn't say what kind of vote a division was. The notebook work
 When two could apply, the more specific one is used: a reasoned amendment is not also counted as an amendment. `Context` gives the setting (such as `Bill`, `Opposition day` or `Budget`). `Stage` gives the bill stage, and is empty if the title and motion don't state it.
 
 - **Motion text isn't available for every division.** The source has full years from 2019 and only selected votes before that. It can also lag by a few days.
-- **Some links are left out on purpose.** Where the source links a division to a motion that contradicts its title, such as a different clause number, no text is stored.
+- **Some links are left out on purpose.** Where the source links a division to a motion that contradicts its title, such as a different clause number or a different kind of vote, no text is stored.
 - **`MotionMatch` shows how sure the link is.** `confirmed` means the title's numbers or wording match the motion. `order` means it was matched only by its place in that day's votes.
 
 To correct a type, add it to `motion_type_corrections.csv` and open a pull request. Section 4 of the notebook explains how.
