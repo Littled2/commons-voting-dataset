@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+type: dataset
+title: "Commons Voting Dataset"
+version: 1.0.0
+date-released: 2026-12-23
+authors:
+  - family-names: Blewitt
+    given-names: Ed
+repository-code: "https://github.com/Littled2/commons-voting-dataset"
