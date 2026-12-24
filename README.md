@@ -289,7 +289,7 @@ The last section exports each table as CSV, for R or Stata, and `VotesFull` as P
 
 ## Citing this dataset
 
-> Blewitt, E. (2026). *Commons Voting Dataset* (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25581400
+> Blewitt, E. (2026). *Commons Voting Dataset* (Version 1.0.2) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25581400
 
 If you use a later release, cite its version and DOI instead. Please also include the date of the last division in your copy, because the data may be updated.
 
